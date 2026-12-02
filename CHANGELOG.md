@@ -4,6 +4,54 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.4.24] - 2026-12-02
+
+### English
+
+- **Repacked release.** Same features as 0.4.23, rebuilt with the corrected embedded changelog and the normal three-package split (win32-x64 / win32-arm64 / universal). No functional changes; 0.4.23 remains available.
+
+### 中文
+
+- **重新打包发布。** 功能与 0.4.23 相同，修正内嵌 changelog 并按正常三平台分包（win32-x64 / win32-arm64 / 通用）重新构建；无功能变更，0.4.23 仍保留。
+
+## [0.4.23] - 2026-12-02
+
+### English
+
+- **Long-idle sessions recover automatically.** SQL sessions idle for over 30 seconds are probed with a short `SELECT 1`; a stale socket after sleep/restart is discarded and reconnected instead of failing with “connection is in closed state”.
+
+- **AI Chat Agent read-only loop.** While Agent mode is on, a single user message can trigger an in-turn loop that inspects schema, runs bounded read-only queries, observes results and answers the original intent across relational engines, ClickHouse, Redis, Elasticsearch and MongoDB. With Agent mode off, Chat is plain Q&A and runs no tools; switching it off also aborts an in-flight agent turn. Writes and DDL remain approval-gated. Read-only query results are sent to the selected AI provider, with bounded rows/cells; sensitive columns are masked by default.
+
+- **ClickHouse Agent safety.** Chat queries are fixed to the selected database, results carry the untrusted envelope, row values are capped per cell and per result with the same limits as SQL tools, and cancelling a turn also cancels the running query.
+
+- **AI Chat code-block folding.** Every non-streaming code block now has a top-right fold control, including short SQL blocks of 16 lines or fewer; long blocks still preview the first 16 lines.
+
+- **Production read-only approval batching.** The first read-only query in an Agent turn can allow the remaining read-only queries for that turn; writes/DDL still ask every time, and the grant resets per turn/connection.
+
+- **AI Chat Agent progress and result hierarchy.** Live steps sit below reasoning and above the answer, showing only the latest three with an expandable, scrollable full list; finished turns keep a compact execution log. Each query carries a short intent, and data answers start with a highlighted result-summary callout.
+
+- **AI Chat execution log.** Agent turns keep a collapsible execution log with each tool call's redacted SQL, status, duration and row summary; final answers end with a short result summary.
+
+- **ClickHouse support (P1).** Connect over HTTP/HTTPS, browse databases and tables, run read-only queries, cancel, preview tables, export current page or full table (CSV/JSON/TSV/XML/XLSX streaming), use MCP read-only tools with sensitive-column and common-alias redaction, monitoring (manual entry; Agent proposal follows), AI schema/auto-run and text `EXPLAIN PLAN`. AST allowlist and canonical SQL keep writes and `FORMAT`/`SETTINGS` out. SSH + HTTP is verified by the probe; SSH + HTTPS remains refused because the driver cannot override the TLS server name.
+
+### 中文
+
+- **长空闲连接自动恢复。** SQL 会话空闲超过 30 秒会先做一次短 `SELECT 1` 探活；休眠/重启后失效的 socket 会被丢弃并重连，不再直接报 “connection is in closed state”。
+
+- **AI Chat Agent 只读循环。** 只有 Agent 模式开启时，用户一句话才会触发内部循环：查看结构、执行有界只读查询、观察结果并按原意图回答，覆盖关系型引擎、ClickHouse、Redis、Elasticsearch 和 MongoDB。Agent 关闭后普通 Chat 不再执行任何工具；关闭时也会中止在途 Agent 回合。写入和 DDL 仍必须审批。只读查询结果会发送给所选 AI 提供方，行数/单元格有上限；敏感列默认脱敏。
+
+- **ClickHouse Agent 安全。** Chat 查询固定在当前库，结果统一标记为不可信数据；行值按单元格和单次结果设上限（与 SQL 工具一致）；停止本轮也会取消在途查询。
+
+- **AI Chat 代码块折叠。** 所有非流式代码块右上角都可收起，包括 16 行以内的短 SQL；长代码仍默认预览前 16 行。
+
+- **生产只读审批批量授权。** Agent 回合内首次只读查询可授权本轮后续只读查询；写入/DDL 仍逐条确认，授权按回合/连接重置。
+
+- **AI Chat Agent 过程与结果层级。** 实时步骤位于思考下方、回答上方，只显示最近 3 条、可展开滚动；结束后保留紧凑执行记录。每条查询带一句意图，数据回答以高亮的结果摘要开头。
+
+- **AI Chat 执行记录。** Agent 回合保留可折叠的执行记录，包含每次工具调用的脱敏 SQL、状态、耗时和行数摘要；最终回答会给出简短结果总结。
+
+- **ClickHouse 支持（P1）。** 支持 HTTP/HTTPS 连接、库表浏览、只读查询、取消、表预览、当前页/全表导出（CSV/JSON/TSV/XML/XLSX 流式）、MCP 只读工具（敏感列与常见别名脱敏）、监控（手工入口；Agent 提案后续）、AI schema/自动执行与文本 `EXPLAIN PLAN`。AST 白名单与 canonical SQL 阻止写入及 `FORMAT`/`SETTINGS`；SSH + HTTP 已通过探针验证；SSH + HTTPS 因驱动无法覆盖 TLS 主机名而明确拒绝。
+
 ## [0.4.22] - 2026-11-28
 
 ### English

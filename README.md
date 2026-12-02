@@ -6,9 +6,9 @@
 [![Open VSX](https://img.shields.io/open-vsx/v/lang2hong/devbelt-db-client?label=Open%20VSX)](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
 [![License](https://img.shields.io/badge/license-MIT-3ad29a)](LICENSE)
 
-DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监控八种数据库，都在你每天使用的编辑器里。少开几个工具，多留一点专注。
+DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监控九种数据库，都在你每天使用的编辑器里。少开几个工具，多留一点专注。
 
-![DevBelt SQL 工作台](https://devbelt.l2hi.com/screenshots/01-sql-workbench.png)
+![DevBelt SQL 工作台](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/01-sql-workbench.png)
 
 **安装**：[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) · [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) · [下载 VSIX](https://github.com/lang2hong/devbelt/releases/latest)
 
@@ -16,16 +16,17 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 
 ## 为什么是 DevBelt
 
-- **一个窗口，八种数据库。** MySQL、MariaDB、PostgreSQL、SQL Server、SQLite、Redis、Elasticsearch 和 MongoDB 共用连接、页签与安全设置。
+- **一个窗口，九种数据库。** MySQL、MariaDB、ClickHouse、PostgreSQL、SQL Server、SQLite、Redis、Elasticsearch 和 MongoDB 共用连接、页签与安全设置。
 - **按编辑器的方式工作。** 当前语句执行、选中执行、取消长查询、多结果表格、补全和快捷键，都是 VS Code 原生体验。
 - **AI 有边界。** 能看结构、能查数据；读操作有上限，改数据、改结构不会自动提交，必须由你批准。
 - **数据留在你这边。** 密码和 Key 进入系统密钥库；同步只有你能读；生产保护、只读模式和脱敏导出默认可用。
 
-## 一个窗口，八种数据库
+## 一个窗口，九种数据库
 
 | 类型 | 数据库 | 你可以做什么 |
 |---|---|---|
 | 关系型 | MySQL · MariaDB · PostgreSQL · SQL Server · SQLite | 查询、结果表格、表设计、关系图、执行计划、导入导出 |
+| 分析型（只读） | ClickHouse | 查询、结果表格、执行计划、库表浏览、导出 |
 | 缓存与搜索 | Redis · Elasticsearch | 浏览键和文档、直接编辑、命令行与查询控制台 |
 | 文档型 | MongoDB | 集合与索引、分页、聚合、实时变更、GridFS |
 
@@ -33,7 +34,7 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 
 ## 查询、结构与洞察
 
-![关系图](https://devbelt.l2hi.com/screenshots/02-er-diagram.png)
+![关系图](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/02-er-diagram.png)
 
 - **查询与结果**：连接分组、SSH 隧道、格式化、执行与取消、多结果表格、筛选排序、分页和受控编辑。
 - **导入导出**：CSV、JSON、XML、XLSX、SQL；支持库到库传输和可选脱敏导出。
@@ -43,7 +44,7 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 
 ## DevBelt AI：帮你看数据，但不会替你拍板
 
-![DevBelt AI 与图表](https://devbelt.l2hi.com/screenshots/05-ai-chat.png)
+![DevBelt AI 与图表](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/05-ai-chat.png)
 
 - **自然语言查询**：生成、解释、优化和诊断；自动带上相关表结构。
 - **Agent 模式**（默认关闭）：逐步查看结构、执行只读查询和查看执行计划，受步数、行数和时间上限约束。
@@ -63,7 +64,7 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 
 ## 免费与 Pro
 
-**Free**：八种数据库本地使用、查询与结果表格、基础 DevBelt AI 额度，适合个人本地开发。
+**Free**：九种数据库本地使用、查询与结果表格、基础 DevBelt AI 额度，适合个人本地开发。
 
 **Pro**：跨设备加密同步、关系图与结构设计、连接配置导出、MCP 只读查询，以及更高的设备、连接和 AI 额度。
 
@@ -75,7 +76,7 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 - **Elasticsearch**：HTTP/HTTPS、Basic / API Key、TLS / SSH、集群与索引浏览、mapping / settings / aliases、查询与 REST 控制台。
 - **MongoDB**：`mongodb://` 与 Atlas、集合与索引、`_id` 分页、只读聚合、EJSON / JSONL、Change Streams、批量事务和 GridFS。
 
-AI 与 Agent 对这三种数据库只做只读操作；值和文档内容默认不发送给模型。
+AI 与 Agent 对这三种数据库只做只读操作；值和文档内容默认不发送给模型。Agent 模式下，SQL 与 ClickHouse 的只读查询结果行会发送给所选模型提供方；行数/单元格有上限，敏感列默认脱敏。
 
 ## 隐私与掌控
 
