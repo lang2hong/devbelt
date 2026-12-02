@@ -84,6 +84,8 @@ AI and Agent use read-only operations for all three; values and document content
 - Optional cross-device sync of connections, queries and notes; the server stores ciphertext only.
 - Production protection, read-only mode, write activity records and dangerous-command confirmation.
 - Sensitive fields are redacted by default; MCP exposes read-only queries only and denies production connections by default.
+- Anonymous telemetry is on by default and can be turned off anytime: up to 10 heartbeats per day (normally one; at most 8 extra when usage changes, 10 minutes apart) with install/activity, versions, environment, engines, install channel, feature and safety events, error categories and codes (with exact version and reproduction flags such as read-only, production, SSH and TLS), latency and result-size buckets; it never includes SQL, schema or table names, hosts, paths, error messages or IP addresses.
+- "Run Diagnostics" checks the local environment and suggests fixes without uploading; a diagnostic bundle is uploaded only after you run "Generate Diagnostic Bundle", preview the redacted content and confirm; it is deleted after 30 days and logs are never sent automatically.
 
 ## Install
 

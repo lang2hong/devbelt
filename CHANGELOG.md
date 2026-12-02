@@ -4,6 +4,24 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.4.25] - 2026-12-02
+
+### English
+
+- **Telemetry: install channel and product health.** The anonymous daily heartbeat now records the install channel (Marketplace / Open VSX / other / unknown), remote type, UI language, feature adoption, safety events (read-only blocks, production guards, approvals), error categories, latency and result-size buckets. It contains only fixed enums and counters; no SQL, schema/table names, hosts, paths, error messages or stack traces.
+- **Structured error attribution.** Errors now carry the exact extension version at occurrence, driver/SQLSTATE code, phase, engine, operation and reproduction flags (read-only, production, SSH, TLS, MCP). The server computes a version-independent fingerprint for cross-version comparison, and the admin console shows error fingerprints with version distribution and affected installs. No messages, stacks or SQL.
+- **Usage counters stay current.** The daily heartbeat now resends when accumulated usage changes (at most 8 extra times per day, 10 minutes apart) instead of only at activation/first connection, so query/error/AI counts are not lost.
+- **Local Doctor.** "DevBelt: Run Diagnostics" checks the local runtime, remote type and recent error codes, then maps them to actionable suggestions (auth, port, TLS, permissions) without connecting to databases or uploading anything.
+- **Manual diagnostic bundle.** "DevBelt: Generate Diagnostic Bundle" collects environment details and recent logs, shows a redacted preview, and uploads only after explicit confirmation. The server keeps bundles for 30 days and only platform admins can read them; logs are never uploaded automatically.
+
+### 中文
+
+- **遥测：安装渠道与产品健康。** 匿名日心跳新增安装渠道（Marketplace / Open VSX / 其他 / 未知）、远程类型、界面语言、功能采用、安全事件（只读拦截、生产保护、审批）、错误类别、耗时与结果集分桶。只包含固定枚举与计数；不含 SQL、库表名、主机、路径、错误消息或堆栈。
+- **结构化错误归因。** 错误现在携带发生时的精确扩展版本、驱动码/SQLSTATE、阶段、引擎、操作与复现开关（只读、生产、SSH、TLS、MCP）；服务端计算与版本无关的指纹，管理端按指纹展示版本分布与影响安装数。不含 message、堆栈或 SQL。
+- **使用计数及时上报。** 当天累计的功能/错误计数变化后会补发（每天最多 8 次、间隔 10 分钟），不再只在激活/首次连接时发送，避免查询、错误和 AI 计数丢失。
+- **本地诊断。** 命令「DevBelt: 运行诊断」检查本地运行时、远程类型与最近错误码，并映射为认证、端口、TLS、权限等可操作建议；不自动连接数据库、不上传。
+- **手动诊断包。** 命令「DevBelt: 生成诊断包」会收集环境信息与最近日志，展示脱敏后的预览，用户明确确认后才上传。服务端保留 30 天，仅平台管理员可读；日志不会自动上传。
+
 ## [0.4.24] - 2026-12-02
 
 ### English
