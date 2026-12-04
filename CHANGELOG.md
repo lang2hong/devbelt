@@ -4,6 +4,28 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.4.26] - 2026-12-04
+
+### English
+
+- **OceanBase (MySQL mode) support.** OceanBase is now an independent engine with connection management, schema browsing, SQL execution, text `EXPLAIN`, table design, schema compare/sync, cross-device connection sync, AI Chat/Agent read-only tools, MCP tools and plan entitlements. Minimum supported version is 4.2; 4.4.2 is verified in CI.
+- **SQL Server parameterized queries (P17).** A unified parameter contract now covers SQL Server across query execution, row editing, previews and AI/MCP tools, so values are sent as parameters instead of being spliced into SQL.
+- **SQL Server schema compare and sync (P18).** Compare and synchronize tables, columns, indexes, constraints and comments, including stable ordering and single-connection metadata reads; schema-sensitive DDL is gated by the target version profile.
+- **AI Chat, rebuilt for daily use.** Theme-aware cards and code surfaces, sticky result summaries, business-readable column aliases, explicit field notes, and an answer contract that separates physical columns, derived metrics and ambiguous business concepts. Data questions now lead with the conclusion; SQL and evidence stay below and can be expanded.
+- **AI Chat Agent visibility and reliability.** The top bar shows whether Agent mode is on, production approvals are surfaced in Chat, and the app no longer re-runs SQL that Agent tools already executed. Regenerate is blocked while generating or while the input still contains an unsent draft, so it no longer looks unresponsive.
+- **Real Agent results and safer charts.** Agent query results are bound to the SQL block as a collapsible “actual result” card, the 100-row notice only appears when the cap is actually reached, and bar charts now support negative values with a proper zero baseline.
+- **Minimum VS Code 1.90.** The extension now requires VS Code 1.90 (Node 20) and CI uses the same Node 20 runtime.
+
+### 中文
+
+- **OceanBase（MySQL 模式）支持。** OceanBase 成为独立引擎，覆盖连接管理、结构浏览、SQL 执行、文本 `EXPLAIN`、表设计、结构对比/同步、跨设备连接同步、AI Chat/Agent 只读工具、MCP 工具与套餐权益。最低支持 4.2，CI 已验证 4.4.2。
+- **SQL Server 参数化查询（P17）。** 统一参数契约覆盖 SQL Server 的查询执行、行编辑、表预览以及 AI/MCP 工具，值以参数发送，不再拼进 SQL 文本。
+- **SQL Server 结构对比与同步（P18）。** 支持表、列、索引、约束和注释的对比与同步，包含稳定排序与单连接元数据读取；受版本影响的 DDL 按目标版本画像判断。
+- **AI Chat 日常使用体验重做。** 卡片与代码块全面适配主题；结果摘要吸附在顶部；支持业务别名与字段说明；回答契约区分物理字段、派生指标和模糊业务概念。数据问题默认先给结论，SQL 与证据放在下方，可随时展开。
+- **AI Chat Agent 可见性与可靠性。** 顶栏明确显示 Agent 是否开启；生产审批会在对话中提示；Agent 工具已执行的 SQL 不再被二次执行。生成中或输入框还有未发送草稿时不会静默重新生成，避免看起来“无响应”。
+- **Agent 真实结果与更稳的图表。** Agent 查询结果会以可折叠的“真实执行结果”卡绑定到 SQL 块；只有真正达到 100 行上限时才提示限制；柱状图支持负值并按 0 轴上下绘制。
+- **最低支持 VS Code 1.90。** 扩展最低要求提升到 VS Code 1.90（Node 20），CI 使用同一 Node 20 运行时。
+
 ## [0.4.25] - 2026-12-02
 
 ### English
