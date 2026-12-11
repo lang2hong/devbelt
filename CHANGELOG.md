@@ -4,6 +4,16 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.5.2] - 2026-12-11
+
+### English
+
+- **Brand refresh.** A new D + belt mark now replaces the old database-cylinder icon. The extension icon, activity-bar glyph and website assets share one canonical `brand/` source, with documented size tiers (16/32/128/512), color values and a sync check. No product logic changed.
+
+### 中文
+
+- **品牌图标更新。** 用新的 D + 皮带扣标识替换旧数据库圆柱图标；扩展图标、活动栏单色标和官网资源统一由 `brand/` 母版生成，并补充 16/32/128/512 尺寸梯度、色值与同步校验。无产品逻辑变更。
+
 ## [0.5.1] - 2026-12-11
 
 ### English
