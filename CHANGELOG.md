@@ -4,6 +4,16 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.5.1] - 2026-12-11
+
+### English
+
+- **Marketplace metadata cleanup.** Removed unsupported competitor and memory claims from the extension README and package description, and documented the verified VS Code-compatible hosts. Antigravity and other compatible hosts may install the extension but are not verified per release; external AI tools such as Devin connect through MCP, not as editor hosts.
+
+### 中文
+
+- **市场文案修正。** 从扩展 README 和包描述中移除无依据的竞品与内存对比，并补充已验证的 VS Code 兼容宿主说明。Antigravity 等其他兼容宿主可安装，但未逐版本验证；Devin 等外部 AI 工具通过 MCP 接入，不属于编辑器宿主支持范围。
+
 ## [0.5.0] - 2026-12-11
 
 ### English
