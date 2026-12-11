@@ -4,13 +4,95 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 本文件记录 DevBelt DB Client 的所有重要变更。
 
+## [0.5.0] - 2026-12-11
+
+### English
+
+- **AI DBA Ops Diagnostics.** A read-only DBA/Ops surface for all 10 supported engines: 15 fixed evidence tools, five diagnostic packages (incident, performance, capacity, availability/recovery, security), safe local snapshots and baselines, risk tracking, DBA/owner views, and an entry from a monitoring anomaly into an on-the-spot diagnosis.
+- **Evidence-first, read-only by design.** Tools return normalized statement shapes, bounded evidence, rule findings and explicit limitations. No automatic remediation, no continuous collection, and no MCP exposure.
+- **Engine-aware Agent boundaries.** Agent mode now receives a matrix-derived note listing available and unavailable ops tools plus fixed external-system boundaries, so it does not claim capabilities the engine lacks.
+- **Ordinal activity ranking.** Current activity is now ranked in tiers (blocking, resource-heavy, long-running, other), using the top quarter per resource dimension and an explicit confidence level; SQL Server and PostgreSQL report blocked-session counts without exposing host identities.
+- **Operational follow-through.** Diagnostic reports now compare with the latest compatible snapshot, prompt for a baseline on first save, aggregate high-privilege account counts without exposing identities, link findings to the table designer, monitoring and SQL history, and include read-only next steps.
+- **Foreground usage time.** Anonymous telemetry now reports per-window foreground active seconds through the existing heartbeat, so admin reporting can show average active time per active install-day without background monitoring.
+- **Transactional account emails.** Plan payments, renewals, AI top-ups, admin plan changes and extensions are sent only after the change is saved; callback replays are deduplicated, so the same order or subscription change is not sent twice.
+- **Admin subscription email control.** The subscription-change dialog now includes a checked-by-default "email the user" option; unchecking it applies the change without enqueueing a notification.
+- **Evidence-boundary hardening.** Statement shapes are withheld when they cannot be safely normalized, critical evidence decides when a result is reported as unknown, snapshot comparison refuses snapshots it cannot read, and SQLite column checks use fixed system catalogs.
+- **Ops diagnostics follow-ups.** MongoDB activity keeps the operation id and user, Elasticsearch wait rows hide real node names, ops quick entries are disabled when the Agent timeout is below 35 seconds, and ClickHouse SQL impact reports the start of the observed window.
+- **Diagnostics correctness.** Health now reports `unknown` when critical evidence is empty or incomplete, including OceanBase when QPS or slow-query counters are absent. Diagnostic packages propagate a required tool's `unknown` instead of reporting healthy, missing metrics stay `unavailable` rather than 0, and lost snapshot files are pruned together with the baselines that point at them.
+- **Reliability fixes.** Transactional emails now claim queued delivery rows correctly, so payment, renewal, top-up and plan-change emails are actually sent. Elasticsearch diagnostics keep their query parameters, read flat task lists and show the real thread-pool node name, and MongoDB log lines are parsed before cleaning.
+- **Ops diagnostics correctness follow-up.** A connection without a default database no longer skips schema checks silently, SQL Server backup entries without a finish time are reported as failed, ClickHouse storage and schema reads are scoped to the current database, and the ops panel releases its subscriptions when disposed.
+- **Chat answer density.** Ops answers start with a short summary block, default to a 12-line brief with at most three findings/actions, and long answers or tables over eight rows collapse behind an expand control.
+- **Agent mode clarity.** The top bar now uses an explicit Chat/Agent switch, Agent mode shows a persistent read-only banner, tool-driven replies carry an Agent step badge, and quick entries show four at a time with a More control.
+- **SQL preflight and repair.** Read-only AI queries can optionally run a PostgreSQL EXPLAIN preflight before auto-execution. Failed auto-run SQL can be fixed once and retried when enabled, and inline SQL errors offer "Fix with AI" without executing anything automatically. The two new settings are off by default: `devbelt.ai.preflightReadOnlySql` and `devbelt.ai.autoFixFailedSql`.
+- **Type-aware SQL.** Generated SQL now follows the declared column type instead of the column name: text date/time columns use quoted ISO strings or explicit casts, and type errors include a localized hint.
+- **Sync failure explanations.** Unlock and initialization state probe failures now show the classified reason with View Logs, re-login, retry, data-check or report actions instead of a generic "state invalid"; error reports include the last redacted diagnostic lines.
+- **Statistics answers use tables.** Multi-group, multi-period or multi-metric statistics, comparisons and trends now put a compact Markdown table immediately after the result summary; single-number answers are unchanged.
+- **Multi-window sign-in consistency.** Refresh-token rotation, login persistence and logout cleanup are serialized across windows; benign rotation races are retried instead of signing out; a window opened before sign-in adopts the account data scope; the status bar / command palette follow token changes made by another window.
+- **Schema health expansion.** Duplicate-index prefixes, PostgreSQL XID age, PostgreSQL sequences, MySQL unused indexes, and PostgreSQL dead-tuple/autovacuum facts are now covered. Rules without a reliable 0.5.0 source were removed or marked planned.
+- **Safer evidence handling.** Sensitive-table matches suppress statement shapes; client addresses, node identities, mount paths and replica host names are pseudonymized; Redis ops commands pass a second runtime allowlist.
+- **SQL result export fix.** Exports now work for ordinary ad-hoc query results, not only for bound table views.
+- **Engine-specific limits.** `db_schema_health` remains partial on MySQL/MariaDB/OceanBase/PostgreSQL/SQL Server/SQLite. ClickHouse falls back to its event counters when the query log is unavailable. OceanBase SQL_AUDIT returns aggregate impact without SQL text for non-SYS tenants. Supported version floors are unchanged.
+- **AI Chat sessions are reliable.** Reopening AI Chat starts on a blank window, and only conversations with content appear in history. Asking the same sentence again, including after switching between Chat and Agent, is always kept instead of being dropped. If you close the window mid-answer, the finished steps and the partial answer are saved and marked as interrupted.
+- **Agent results survive reopening.** Query result cards, the SQL, and the reason an answer stopped (step, tool-call or time limit) are saved with the conversation, so a reopened answer still shows its table and explains why it is incomplete.
+- **Agent stops cleanly and always answers.** Stop and timeout now really cancel the model and the running tool, switching Chat/Agent while generating stops the current reply first, and when the step, tool-call or time limit is reached the Agent writes a conclusion from the evidence it already has and lists what it could not verify.
+- **Selected tables apply to the Agent.** When you select tables, the Agent reads data only from them; reading any other table asks you to allow once, allow this turn, or deny. Table structure can still be explored. The table badge and the injected-tables drawer now show the same numbers.
+- **Easier to reach message actions.** The copy and edit buttons next to your own messages no longer vanish while you move the mouse towards them.
+- **Status bar.** The account and sync entry stays on the left and shows the database icon with `DB`; sync problems switch it to a warning, lock or spinner icon.
+- **AI chat history storage.** Conversations now live in one local JSONL file per session instead of extension global state. Old-format chat history is not carried over and is cleared on first open; use `AI: Clear Chat History` to remove the new history.
+- **MCP status bar entry removed.** The MCP panel and tree remain, but the status bar is back to `DB` + `AI`; exposed connections, ports and tokens are managed in the MCP panel.
+- **MCP connection settings cleaned up.** The exposed-connection list is no longer a Settings item; it is managed by the MCP panel. The deprecated single-connection key is converted automatically and removed from Settings.
+- **Local storage moved out of global state.** Query history and audit logs are now JSONL; AI context, ES saved queries, MCP state, operations indexes, feedback read state, connection path overrides and backup schedules are local JSON files. The move happens automatically on first launch and keeps data on the machine. History and audit files are compacted by their configured entry limit as well as by size.
+- **Doctor state-size check.** `DevBelt: Run Doctor` now reports the largest extension `globalState` keys by JSON size (key names only, local report, not uploaded).
+- **Minimum VS Code 1.100.** The extension now requires VS Code 1.100 (Node 20.19). The MongoDB driver is updated to 7.10.0 to close a critical SRV redirection advisory and a later connection-string error leak; hostless connection strings are rejected. Users on VS Code 1.90–1.99 need to upgrade VS Code first.
+- **Email delivery hardening.** SMTP connection, greeting and socket calls now time out, and subscription dates are shown in the China business timezone instead of UTC.
+
+### 中文
+
+- **AI DBA 运维诊断。** 为全部 10 种已支持引擎提供只读 DBA/运维能力：15 个固定取证工具、5 个诊断包（实时故障、性能、容量、高可用恢复、安全）、安全的本地快照与基线、风险跟踪、DBA/负责人视图，以及从监控异常直接进入现场诊断的入口。
+- **证据优先、默认只读。** 工具返回归一化语句形状、受限证据、规则命中和明确限制；不自动修复、不做持续采集、不进 MCP。
+- **引擎感知的 Agent 边界。** Agent 模式会收到由矩阵生成的能力清单：哪些运维工具可用、哪些不可用，以及固定的外部系统边界，避免宣称引擎不具备的能力。
+- **活动分层排名。** 当前活动按“阻塞 / 资源占用高 / 运行时间长 / 其他”分层排序，每个资源维度取前 25%，并给出明确的可信度；SQL Server 与 PostgreSQL 返回阻塞会话计数，不暴露主机身份。
+- **运维闭环补强。** 诊断报告自动与最近兼容快照对比，首次保存提示设为基线；账号风险只回高权限账号计数，不暴露账号明细；finding 可直接跳到表设计器、监控和 SQL 历史；报告附带只读下一步。
+- **前台使用时长。** 匿名遥测通过现有心跳上报每个窗口的前台活跃秒数，后台可统计每个活跃安装日的平均使用时长；不引入后台监控。
+- **交易型账号邮件。** 套餐支付、续费、AI 加油包、管理员改套餐/延长到期时间在变更保存成功后才发送；回调重放会去重，同一订单或订阅变更不会重复发信。
+- **订阅变更邮件开关。** 调整套餐弹窗新增默认勾选的“邮件通知用户”；取消勾选后只改订阅，不入邮件队列。
+- **证据边界加固。** 无法安全归一化时不输出语句形状；关键证据决定结果是否标为“未知”；遇到无法读取的快照时明确拒绝比较；SQLite 列检查使用固定的系统目录。
+- **运维诊断收尾。** MongoDB 活动保留操作 ID 与用户；Elasticsearch 等待信息隐藏真实节点名；智能体超时低于 35 秒时禁用运维快捷入口；ClickHouse SQL 影响返回实际观察窗口的起点。
+- **诊断结论正确性。** 关键证据为空或不完整时，健康状态改为 `unknown`，包括 OceanBase 缺少 QPS/慢查询计数的情况；诊断包会把必需工具的 `unknown` 继续上报，不再报 healthy；缺失指标保持 `unavailable`，不再写成 0；快照文件丢失时会连同指向它的基线一起清理。
+- **可靠性修复。** 交易邮件现在能正确认领待发行，支付、续费、加油包和套餐变更邮件会真正发出。Elasticsearch 诊断请求不再丢失查询参数，可读取扁平任务列表并显示线程池真实节点名；MongoDB 日志行在清洗前先解析。
+- **运维诊断正确性补强。** 连接未设置默认库时不再静默跳过结构检查；SQL Server 没有完成时间的备份记录标为失败；ClickHouse 存储与结构读取按当前库过滤；运维面板销毁时释放订阅。
+- **回答密度。** 运维回答以简短摘要开头，默认控制在 12 行、最多 3 条发现/下一步；超长回答和超过 8 行的表格默认折叠，可展开查看。
+- **Agent 模式更明确。** 顶栏改为“对话 / Agent”两态开关；Agent 开启时显示只读提示条，工具回答带 Agent 步数角标；快捷入口默认只显示 4 个，其余收进“更多”。
+- **SQL 预检与修复。** AI 的只读查询在自动执行前可选择先跑 PostgreSQL EXPLAIN 预检；开启后，自动执行失败的 SQL 可以自动修正并重试一次，行内 SQL 报错也提供「用 AI 修复」，不会自动执行。两个新设置默认关闭：`devbelt.ai.preflightReadOnlySql`、`devbelt.ai.autoFixFailedSql`。
+- **按声明类型生成 SQL。** 生成 SQL 时按列的声明类型写字面量，不再从列名猜类型：文本日期/时间列使用带引号的 ISO 字符串或显式转换；类型错误会附带本地化提示。
+- **同步失败说明。** 解锁/初始化的状态探测失败不再统一显示“状态无效”，而是给出分类原因，并提供查看日志、重新登录、重试、检查数据或反馈等操作；错误报告会附带最近脱敏诊断行。
+- **统计回答带表格。** 多分组、多周期或多指标的统计、对比和趋势回答，会在结果摘要后立即给出一张紧凑 Markdown 表；单个数字的回答不变。
+- **多窗口登录态一致性。** 跨窗口的 refresh token 轮换、登录落盘与登出清理改为串行；良性轮换竞态会重试而不是登出；登录前已打开的窗口会切换到账号数据作用域；状态栏 / 命令面板会跟随其他窗口的 token 变化。
+- **结构健康扩展。** 新增重复索引前缀、PostgreSQL XID 年龄、PostgreSQL 序列、MySQL 未使用索引，以及 PostgreSQL 死元组/autovacuum 事实。没有可靠 0.5.0 数据源的规则已移除或标记为计划中。
+- **更安全的证据处理。** 命中敏感表时不输出语句形状；客户端地址、节点标识、挂载路径和副本主机名假名化；Redis ops 命令增加运行时二次白名单。
+- **SQL 查询结果导出修复。** 普通临时查询结果也可以导出，不再只支持绑定表视图。
+- **引擎边界。** MySQL/MariaDB/OceanBase/PostgreSQL/SQL Server/SQLite 的 `db_schema_health` 仍为部分检查；ClickHouse 在查询日志不可用时回退到事件计数器；OceanBase 非 SYS 租户只返回 SQL_AUDIT 聚合影响，不返回 SQL 文本；支持版本下限不变。
+- **AI 对话会话更可靠。** 重新打开 AI 对话是空白窗口，历史里只保留有内容的会话；同一句话再问一次（包括在对话与智能体之间切换后）一定会保存，不再被丢弃；回答过程中关闭窗口，已完成的步骤和写了一半的回答会保存并标注“已中断”。
+- **智能体结果重开后还在。** 查询结果卡、SQL 以及回答停下的原因（步数、工具调用或时间上限）会随会话保存，重新打开后仍能看到表格，并知道为什么回答不完整。
+- **智能体能干净地停止，并且总会给出回答。** 停止和超时会真正中止模型与正在运行的工具；生成中切换对话/智能体会先停止当前回复；到达步数、工具调用或时间上限时，智能体会基于已查到的证据写出结论，并列出没来得及验证的部分。
+- **选中的表对智能体生效。** 选中表后，智能体只读取这些表的数据；要读取其他表时会询问“允许一次 / 允许本轮 / 拒绝”，表结构仍可浏览。顶部的表数量徽标与“实际注入的表”抽屉现在显示一致的数字。
+- **消息操作更容易点到。** 自己消息旁边的复制、编辑按钮，在鼠标向它们移动的过程中不再消失。
+- **状态栏。** 账号与同步入口保持在左侧，显示数据库图标和 `DB`；同步异常时切换为警告、锁定或转圈图标。
+- **AI 对话历史存储。** 会话改为每个对话一个本地 JSONL 文件，不再写入扩展 globalState。旧格式历史不会带过来，首次打开新版 AI 对话时清空；可用 `AI: 清空对话历史` 删除新历史。
+- **MCP 状态栏入口移除。** MCP 面板和树视图保留，状态栏恢复为 `DB` + `AI`；暴露连接、端口和令牌都在 MCP 面板管理。
+- **MCP 连接设置清理。** 暴露连接列表不再出现在设置页，由 MCP 面板管理；废弃的单连接键会自动转换并从设置页移除。
+- **本地存储移出 globalState。** 查询历史、审计日志改为 JSONL；AI 上下文、ES 保存查询、MCP 状态、运维索引、反馈已读水位、连接路径覆盖和备份计划改为本地 JSON 文件。首次启动自动完成，数据仍只在本机。历史和审计文件除了大小上限，也会按配置条数压缩。
+- **Doctor 体积检查。** `DevBelt: 运行 Doctor` 增加扩展 globalState 最大键的 JSON 体积报告（只显示键名，本地报告，不上传）。
+- **最低支持 VS Code 1.100。** 扩展最低要求提升到 VS Code 1.100（Node 20.19）；MongoDB 驱动升级到 7.10.0，修复 SRV 重定向的 critical 安全问题以及后续连接串错误泄露；没有主机名的连接串会被拒绝。VS Code 1.90–1.99 用户需要先升级 VS Code。
+- **邮件投递加固。** SMTP 连接、握手和发送增加超时；订阅日期按中国业务时区显示，不再按 UTC 出现早一天。
+
 ## [0.4.26] - 2026-12-04
 
 ### English
 
 - **OceanBase (MySQL mode) support.** OceanBase is now an independent engine with connection management, schema browsing, SQL execution, text `EXPLAIN`, table design, schema compare/sync, cross-device connection sync, AI Chat/Agent read-only tools, MCP tools and plan entitlements. Minimum supported version is 4.2; 4.4.2 is verified in CI.
-- **SQL Server parameterized queries (P17).** A unified parameter contract now covers SQL Server across query execution, row editing, previews and AI/MCP tools, so values are sent as parameters instead of being spliced into SQL.
-- **SQL Server schema compare and sync (P18).** Compare and synchronize tables, columns, indexes, constraints and comments, including stable ordering and single-connection metadata reads; schema-sensitive DDL is gated by the target version profile.
+- **SQL Server parameterized queries.** A unified parameter contract now covers SQL Server across query execution, row editing, previews and AI/MCP tools, so values are sent as parameters instead of being spliced into SQL.
+- **SQL Server schema compare and sync.** Compare and synchronize tables, columns, indexes, constraints and comments, including stable ordering and single-connection metadata reads; schema-sensitive DDL is gated by the target version profile.
 - **AI Chat, rebuilt for daily use.** Theme-aware cards and code surfaces, sticky result summaries, business-readable column aliases, explicit field notes, and an answer contract that separates physical columns, derived metrics and ambiguous business concepts. Data questions now lead with the conclusion; SQL and evidence stay below and can be expanded.
 - **AI Chat Agent visibility and reliability.** The top bar shows whether Agent mode is on, production approvals are surfaced in Chat, and the app no longer re-runs SQL that Agent tools already executed. Regenerate is blocked while generating or while the input still contains an unsent draft, so it no longer looks unresponsive.
 - **Real Agent results and safer charts.** Agent query results are bound to the SQL block as a collapsible “actual result” card, the 100-row notice only appears when the cap is actually reached, and bar charts now support negative values with a proper zero baseline.
@@ -19,8 +101,8 @@ All notable changes to DevBelt DB Client are documented in this file.
 ### 中文
 
 - **OceanBase（MySQL 模式）支持。** OceanBase 成为独立引擎，覆盖连接管理、结构浏览、SQL 执行、文本 `EXPLAIN`、表设计、结构对比/同步、跨设备连接同步、AI Chat/Agent 只读工具、MCP 工具与套餐权益。最低支持 4.2，CI 已验证 4.4.2。
-- **SQL Server 参数化查询（P17）。** 统一参数契约覆盖 SQL Server 的查询执行、行编辑、表预览以及 AI/MCP 工具，值以参数发送，不再拼进 SQL 文本。
-- **SQL Server 结构对比与同步（P18）。** 支持表、列、索引、约束和注释的对比与同步，包含稳定排序与单连接元数据读取；受版本影响的 DDL 按目标版本画像判断。
+- **SQL Server 参数化查询。** 统一参数契约覆盖 SQL Server 的查询执行、行编辑、表预览以及 AI/MCP 工具，值以参数发送，不再拼进 SQL 文本。
+- **SQL Server 结构对比与同步。** 支持表、列、索引、约束和注释的对比与同步，包含稳定排序与单连接元数据读取；受版本影响的 DDL 按目标版本画像判断。
 - **AI Chat 日常使用体验重做。** 卡片与代码块全面适配主题；结果摘要吸附在顶部；支持业务别名与字段说明；回答契约区分物理字段、派生指标和模糊业务概念。数据问题默认先给结论，SQL 与证据放在下方，可随时展开。
 - **AI Chat Agent 可见性与可靠性。** 顶栏明确显示 Agent 是否开启；生产审批会在对话中提示；Agent 工具已执行的 SQL 不再被二次执行。生成中或输入框还有未发送草稿时不会静默重新生成，避免看起来“无响应”。
 - **Agent 真实结果与更稳的图表。** Agent 查询结果会以可折叠的“真实执行结果”卡绑定到 SQL 块；只有真正达到 100 行上限时才提示限制；柱状图支持负值并按 0 轴上下绘制。
@@ -72,7 +154,7 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 - **AI Chat execution log.** Agent turns keep a collapsible execution log with each tool call's redacted SQL, status, duration and row summary; final answers end with a short result summary.
 
-- **ClickHouse support (P1).** Connect over HTTP/HTTPS, browse databases and tables, run read-only queries, cancel, preview tables, export current page or full table (CSV/JSON/TSV/XML/XLSX streaming), use MCP read-only tools with sensitive-column and common-alias redaction, monitoring (manual entry; Agent proposal follows), AI schema/auto-run and text `EXPLAIN PLAN`. AST allowlist and canonical SQL keep writes and `FORMAT`/`SETTINGS` out. SSH + HTTP is verified by the probe; SSH + HTTPS remains refused because the driver cannot override the TLS server name.
+- **ClickHouse support.** Connect over HTTP/HTTPS, browse databases and tables, run read-only queries, cancel, preview tables, export current page or full table (CSV/JSON/TSV/XML/XLSX streaming), use MCP read-only tools with sensitive-column and common-alias redaction, monitoring (manual entry; Agent proposal follows), AI schema/auto-run and text `EXPLAIN PLAN`. AST allowlist and canonical SQL keep writes and `FORMAT`/`SETTINGS` out. SSH + HTTP is verified by the probe; SSH + HTTPS remains refused because the driver cannot override the TLS server name.
 
 ### 中文
 
@@ -90,7 +172,7 @@ All notable changes to DevBelt DB Client are documented in this file.
 
 - **AI Chat 执行记录。** Agent 回合保留可折叠的执行记录，包含每次工具调用的脱敏 SQL、状态、耗时和行数摘要；最终回答会给出简短结果总结。
 
-- **ClickHouse 支持（P1）。** 支持 HTTP/HTTPS 连接、库表浏览、只读查询、取消、表预览、当前页/全表导出（CSV/JSON/TSV/XML/XLSX 流式）、MCP 只读工具（敏感列与常见别名脱敏）、监控（手工入口；Agent 提案后续）、AI schema/自动执行与文本 `EXPLAIN PLAN`。AST 白名单与 canonical SQL 阻止写入及 `FORMAT`/`SETTINGS`；SSH + HTTP 已通过探针验证；SSH + HTTPS 因驱动无法覆盖 TLS 主机名而明确拒绝。
+- **ClickHouse 支持。** 支持 HTTP/HTTPS 连接、库表浏览、只读查询、取消、表预览、当前页/全表导出（CSV/JSON/TSV/XML/XLSX 流式）、MCP 只读工具（敏感列与常见别名脱敏）、监控（手工入口；Agent 提案后续）、AI schema/自动执行与文本 `EXPLAIN PLAN`。AST 白名单与 canonical SQL 阻止写入及 `FORMAT`/`SETTINGS`；SSH + HTTP 已通过探针验证；SSH + HTTPS 因驱动无法覆盖 TLS 主机名而明确拒绝。
 
 ## [0.4.22] - 2026-11-28
 

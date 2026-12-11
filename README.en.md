@@ -2,7 +2,6 @@
 
 **Database work, back in one window.**
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/lang2hong.devbelt-db-client?label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client)
 [![Open VSX](https://img.shields.io/open-vsx/v/lang2hong/devbelt-db-client?label=Open%20VSX)](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
 [![License](https://img.shields.io/badge/license-MIT-3ad29a)](LICENSE)
 
@@ -16,7 +15,8 @@ DevBelt is an open-source VS Code extension for connecting, querying, designing,
 
 ## Why DevBelt
 
-- **One window, ten databases.** MySQL, MariaDB, OceanBase (MySQL mode), ClickHouse, PostgreSQL, SQL Server, SQLite, Redis, Elasticsearch and MongoDB share connections, tabs and security settings.
+- **One window, ten databases.** MySQL, MariaDB, OceanBase (4.2+, MySQL mode), ClickHouse, PostgreSQL, SQL Server, SQLite, Redis, Elasticsearch and MongoDB share connections, tabs and security settings.
+- **AI DBA ops diagnostics** (new in 0.5.0). Ask in natural language and the Agent runs read-only checks for slow queries, large tables, index suggestions and security posture. Anything that changes data still needs your explicit approval.
 - **Built for the editor.** Run the current statement or selection, cancel long queries, use multi-result grids, completion and native shortcuts.
 - **AI with boundaries.** It reads schemas and queries data. Reads are bounded, and data or schema changes are never committed without your approval.
 - **Your data stays yours.** Passwords and keys live in the system keychain, sync is readable only by you, and production guards, read-only mode and masked export are built in.
@@ -84,7 +84,7 @@ AI and Agent use read-only operations for all three; values and document content
 - Optional cross-device sync of connections, queries and notes; the server stores ciphertext only.
 - Production protection, read-only mode, write activity records and dangerous-command confirmation.
 - Sensitive fields are redacted by default; MCP exposes read-only queries only and denies production connections by default.
-- Anonymous telemetry is on by default and can be turned off anytime: up to 10 heartbeats per day (normally one; at most 8 extra when usage changes, 10 minutes apart) with install/activity, versions, environment, engines, install channel, feature and safety events, error categories and codes (with exact version and reproduction flags such as read-only, production, SSH and TLS), latency and result-size buckets; it never includes SQL, schema or table names, hosts, paths, error messages or IP addresses.
+- Anonymous telemetry is on by default and can be turned off anytime: up to 30 heartbeats per day (normally one; extra checkpoints when foreground session time or usage changes, 10 minutes apart) with install/activity, versions, environment, engines, install channel, foreground active seconds per window session, feature and safety events, error categories and codes (with exact version and reproduction flags such as read-only, production, SSH and TLS), latency and result-size buckets; it never includes SQL, schema or table names, hosts, paths, error messages or IP addresses.
 - "Run Diagnostics" checks the local environment and suggests fixes without uploading; a diagnostic bundle is uploaded only after you run "Generate Diagnostic Bundle", preview the redacted content and confirm; it is deleted after 30 days and logs are never sent automatically.
 
 ## Install

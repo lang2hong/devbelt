@@ -11,7 +11,6 @@
 | 传统独立数据库工具 | 是 | 2GB+ | ❌ 需要切出IDE | AI自动提交修改，容易误操作 |
 | DevBelt | ❌ 纯TypeScript实现 | <100MB | ✅ 完全融入VS Code | AI永远不自动执行修改类操作，必须手动确认才生效 |
 
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/lang2hong.devbelt-db-client?label=Marketplace)](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client)
 [![Open VSX](https://img.shields.io/open-vsx/v/lang2hong/devbelt-db-client?label=Open%20VSX)](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
 [![License](https://img.shields.io/badge/license-MIT-3ad29a)](LICENSE)
 
@@ -25,7 +24,8 @@ DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监
 
 ## 为什么是 DevBelt
 
-- **一个窗口，十种数据库。** MySQL、MariaDB、OceanBase（MySQL 模式）、ClickHouse、PostgreSQL、SQL Server、SQLite、Redis、Elasticsearch 和 MongoDB 共用连接、页签与安全设置。
+- **一个窗口，十种数据库。** MySQL、MariaDB、OceanBase（4.2+，MySQL 模式）、ClickHouse、PostgreSQL、SQL Server、SQLite、Redis、Elasticsearch 和 MongoDB 共用连接、页签与安全设置。
+- **AI DBA 运维诊断**（0.5.0 新增）。用自然语言提问，Agent 只读执行慢查询、大表、索引建议和安全状况检查；任何会修改数据的操作仍需你明确批准。
 - **按编辑器的方式工作。** 当前语句执行、选中执行、取消长查询、多结果表格、补全和快捷键，都是 VS Code 原生体验。
 - **AI 有边界。** 能看结构、能查数据；读操作有上限，改数据、改结构不会自动提交，必须由你批准。
 - **数据留在你这边。** 密码和 Key 进入系统密钥库；同步只有你能读；生产保护、只读模式和脱敏导出默认可用。
@@ -93,7 +93,7 @@ AI 与 Agent 对这三种数据库只做只读操作；值和文档内容默认�
 - 可选跨设备同步连接、查询和注记，服务端只保存密文。
 - 生产保护、只读模式、写操作记录和危险命令确认。
 - 敏感字段默认打码；MCP 只提供只读查询，生产连接默认拒绝。
-- 匿名遥测默认开启、可随时关闭：每天最多 10 次心跳（正常一次，计数变化时最多补发 8 次、间隔 10 分钟），只含安装/活跃、版本、环境、引擎、安装渠道、功能与安全事件、错误类别与错误码（含精确版本和只读/生产/SSH/TLS 等复现开关）、耗时和结果集分桶；不含 SQL、库表名、主机、路径、错误原文或 IP。
+- 匿名遥测默认开启、可随时关闭：每天最多 30 次心跳（正常一次，前台 session 或计数变化时补发、间隔 10 分钟），只含安装/活跃、版本、环境、引擎、安装渠道、每个窗口的前台活跃秒数、功能与安全事件、错误类别与错误码（含精确版本和只读/生产/SSH/TLS 等复现开关）、耗时和结果集分桶；不含 SQL、库表名、主机、路径、错误原文或 IP。
 - 本地「运行诊断」只读检查环境并给出建议，不上传；诊断包只在手动执行「生成诊断包」、预览脱敏内容并确认后上传，30 天后删除；不会自动发送日志。
 
 ## 安装
