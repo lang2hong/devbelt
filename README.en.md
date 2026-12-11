@@ -84,16 +84,18 @@ AI and Agent use read-only operations for all three; values and document content
 - Optional cross-device sync of connections, queries and notes; the server stores ciphertext only.
 - Production protection, read-only mode, write activity records and dangerous-command confirmation.
 - Sensitive fields are redacted by default; MCP exposes read-only queries only and denies production connections by default.
-- Anonymous telemetry is on by default and can be turned off anytime: up to 30 heartbeats per day (normally one; extra checkpoints when foreground session time or usage changes, 10 minutes apart) with install/activity, versions, environment, engines, install channel, foreground active seconds per window session, feature and safety events, error categories and codes (with exact version and reproduction flags such as read-only, production, SSH and TLS), latency and result-size buckets; it never includes SQL, schema or table names, hosts, paths, error messages or IP addresses.
+- Anonymous telemetry is on by default and can be turned off anytime: normally one heartbeat per day; up to 8 operation-triggered resends per day, 10 minutes apart; the server caps each install at 30 per day with install/activity, versions, environment, engines, install channel, foreground active seconds per window session, feature and safety events, error categories and codes (with exact version and reproduction flags such as read-only, production, SSH and TLS), latency and result-size buckets; it never includes SQL, schema or table names, hosts, paths, error messages or IP addresses.
 - "Run Diagnostics" checks the local environment and suggests fixes without uploading; a diagnostic bundle is uploaded only after you run "Generate Diagnostic Bundle", preview the redacted content and confirm; it is deleted after 30 days and logs are never sent automatically.
 
 ## Install
 
 | Channel | Best for |
 |---|---|
-| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code, Cursor and compatible editors |
+| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code and compatible editors (Cursor, etc.) |
 | [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) | VSCodium, Gitpod, Eclipse Theia |
 | [GitHub Releases](https://github.com/lang2hong/devbelt/releases/latest) | Offline VSIX |
+
+> Verified on VS Code, Cursor, VSCodium and Windsurf. Other VS Code-compatible hosts such as Antigravity may install it but are not verified per release. External AI tools such as Devin connect through MCP, not as editor hosts.
 
 ```bash
 code --install-extension lang2hong.devbelt-db-client

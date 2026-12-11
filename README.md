@@ -6,10 +6,10 @@
 👉 [VS Code Marketplace 直达](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) · [Open VSX 直达](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
 
 ### 为什么选 DevBelt，而不是其他数据库客户端？
-| 产品 | 需要装Java？ | 内存占用 | 原生编辑器体验 | AI安全边界 |
-|---|---|---|---|---|
-| 传统独立数据库工具 | 是 | 2GB+ | ❌ 需要切出IDE | AI自动提交修改，容易误操作 |
-| DevBelt | ❌ 纯TypeScript实现 | <100MB | ✅ 完全融入VS Code | AI永远不自动执行修改类操作，必须手动确认才生效 |
+| 产品 | 部署形态 | 使用位置 | AI 写操作边界 |
+|---|---|---|---|
+| 传统独立数据库工具 | 独立客户端/进程 | 需要切换窗口 | 取决于工具配置 |
+| DevBelt | VS Code 扩展 | 在编辑器内完成 | 默认不自动执行，写操作需确认 |
 
 [![Open VSX](https://img.shields.io/open-vsx/v/lang2hong/devbelt-db-client?label=Open%20VSX)](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
 [![License](https://img.shields.io/badge/license-MIT-3ad29a)](LICENSE)
@@ -93,16 +93,18 @@ AI 与 Agent 对这三种数据库只做只读操作；值和文档内容默认�
 - 可选跨设备同步连接、查询和注记，服务端只保存密文。
 - 生产保护、只读模式、写操作记录和危险命令确认。
 - 敏感字段默认打码；MCP 只提供只读查询，生产连接默认拒绝。
-- 匿名遥测默认开启、可随时关闭：每天最多 30 次心跳（正常一次，前台 session 或计数变化时补发、间隔 10 分钟），只含安装/活跃、版本、环境、引擎、安装渠道、每个窗口的前台活跃秒数、功能与安全事件、错误类别与错误码（含精确版本和只读/生产/SSH/TLS 等复现开关）、耗时和结果集分桶；不含 SQL、库表名、主机、路径、错误原文或 IP。
+- 匿名遥测默认开启、可随时关闭：正常每天一次；操作触发的补发最多 8 次/天、间隔 10 分钟；服务端按安装每天最多 30 次，只含安装/活跃、版本、环境、引擎、安装渠道、每个窗口的前台活跃秒数、功能与安全事件、错误类别与错误码（含精确版本和只读/生产/SSH/TLS 等复现开关）、耗时和结果集分桶；不含 SQL、库表名、主机、路径、错误原文或 IP。
 - 本地「运行诊断」只读检查环境并给出建议，不上传；诊断包只在手动执行「生成诊断包」、预览脱敏内容并确认后上传，30 天后删除；不会自动发送日志。
 
 ## 安装
 
 | 渠道 | 适合 |
 |---|---|
-| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code、Cursor 等 |
+| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code 及兼容编辑器（Cursor 等） |
 | [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) | VSCodium、Gitpod、Eclipse Theia |
 | [GitHub Releases](https://github.com/lang2hong/devbelt/releases/latest) | 离线 VSIX |
+
+> 已在 VS Code、Cursor、VSCodium、Windsurf 等宿主验证；其他 VS Code 兼容宿主（如 Antigravity）可安装，但未逐版本验证。Devin 等外部 AI 工具通过 MCP 接入，不属于编辑器宿主支持范围。
 
 ```bash
 code --install-extension lang2hong.devbelt-db-client
