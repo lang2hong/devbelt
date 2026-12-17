@@ -1,122 +1,155 @@
-# DevBelt
+# DevBelt - Database Client for VS Code
 
-**数据库工作，回到一个窗口。**
-
-⚡ **不用折腾，VS Code 扩展商店直接搜 `DevBelt` 一键安装**
-👉 [VS Code Marketplace 直达](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) · [Open VSX 直达](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
-
-### 为什么选 DevBelt，而不是其他数据库客户端？
-| 产品 | 部署形态 | 使用位置 | AI 写操作边界 |
-|---|---|---|---|
-| 传统独立数据库工具 | 独立客户端/进程 | 需要切换窗口 | 取决于工具配置 |
-| DevBelt | VS Code 扩展 | 在编辑器内完成 | 默认不自动执行，写操作需确认 |
+**Database work, back in one window.**
 
 [![Open VSX](https://img.shields.io/open-vsx/v/lang2hong/devbelt-db-client?label=Open%20VSX)](https://open-vsx.org/extension/lang2hong/devbelt-db-client)
-[![License](https://img.shields.io/badge/license-MIT-3ad29a)](LICENSE)
 
-DevBelt 是一款开源 VS Code 扩展：连接、查询、设计、诊断和监控十种数据库，都在你每天使用的编辑器里。少开几个工具，多留一点专注。
+English | [简体中文](https://github.com/lang2hong/devbelt/blob/main/README.zh-CN.md)
 
-![DevBelt SQL 工作台](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/01-sql-workbench.png)
+DevBelt is a database client for VS Code and compatible editors. Connect to MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, OceanBase, ClickHouse, Redis, Elasticsearch and MongoDB, then query, design, diagnose and monitor them without leaving the editor you already work in. DevBelt AI generates and explains SQL with your schema in context, and it never changes data or schema without your approval. The interface is available in English and Chinese.
 
-**安装**：[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) · [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) · [下载 VSIX](https://github.com/lang2hong/devbelt/releases/latest)
+![DevBelt SQL workspace](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/01-sql-workbench.png)
 
-[English](https://github.com/lang2hong/devbelt/blob/main/README.en.md) · [文档](https://devbelt.l2hi.com/db/docs) · [更新日志](https://github.com/lang2hong/devbelt/blob/main/CHANGELOG.md)
-
-## 为什么是 DevBelt
-
-- **一个窗口，十种数据库。** MySQL、MariaDB、OceanBase（4.2+，MySQL 模式）、ClickHouse、PostgreSQL、SQL Server、SQLite、Redis、Elasticsearch 和 MongoDB 共用连接、页签与安全设置。
-- **AI DBA 运维诊断**（0.5.0 新增）。用自然语言提问，Agent 只读执行慢查询、大表、索引建议和安全状况检查；任何会修改数据的操作仍需你明确批准。
-- **按编辑器的方式工作。** 当前语句执行、选中执行、取消长查询、多结果表格、补全和快捷键，都是 VS Code 原生体验。
-- **AI 有边界。** 能看结构、能查数据；读操作有上限，改数据、改结构不会自动提交，必须由你批准。
-- **数据留在你这边。** 密码和 Key 进入系统密钥库；同步只有你能读；生产保护、只读模式和脱敏导出默认可用。
-
-## 一个窗口，十种数据库
-
-| 类型 | 数据库 | 你可以做什么 |
-|---|---|---|
-| 关系型 | MySQL · MariaDB · OceanBase（MySQL 模式）· PostgreSQL · SQL Server · SQLite | 查询、结果表格、表设计、关系图、执行计划、导入导出 |
-| 分析型（只读） | ClickHouse | 查询、结果表格、执行计划、库表浏览、导出 |
-| 缓存与搜索 | Redis · Elasticsearch | 浏览键和文档、直接编辑、命令行与查询控制台 |
-| 文档型 | MongoDB | 集合与索引、分页、聚合、实时变更、GridFS |
-
-一个账号、一套快捷键、一份操作记录。
-
-## 查询、结构与洞察
-
-![关系图](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/02-er-diagram.png)
-
-- **查询与结果**：连接分组、SSH 隧道、格式化、执行与取消、多结果表格、筛选排序、分页和受控编辑。
-- **导入导出**：CSV、JSON、XML、XLSX、SQL；支持库到库传输和可选脱敏导出。
-- **结构与设计**：关系图、表设计器、结构对比、SQL 预览和数据字典。关系图属于 Pro。
-- **洞察与诊断**：可视化执行计划、风险提示、索引建议、慢查询分析和风险语句提示。
-- **备份与数据**：定时备份、恢复和模拟数据生成。
-
-## DevBelt AI：帮你看数据，但不会替你拍板
-
-![DevBelt AI 与图表](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/05-ai-chat.png)
-
-- **自然语言查询**：生成、解释、优化和诊断；自动带上相关表结构。
-- **Agent 模式**（默认关闭）：逐步查看结构、执行只读查询和查看执行计划，受步数、行数和时间上限约束。
-- **不会自动提交修改**：可回滚的改数据操作会先在事务里试执行并回滚（有触发器的表跳过），改结构只做检查；只有你在原生确认框里批准后才会真正执行。
-- **只读结果自动执行**：SQL、Redis 读命令、Elasticsearch 搜索，以及带集合名的 MongoDB 只读查询，遵循同一个开关。
-- **结果图表**：柱状、折线、面积、饼、堆叠和横向条形图。
-- **自带模型 Key**：也可以使用服务端代理；Key 保存在系统密钥库。
-- **MCP（Pro）**：把只读查询能力提供给 Claude、Cursor 等外部 AI 客户端。
-
-## 监控与提醒
-
-- **三种检查**：表行数、关键指标或新数据。
-- **AI 只提案**：监控任务以卡片形式提出，间隔和提醒条件由你确认。
-- **指定开始日期**：时间列可以从某一天开始统计。
-- **后台任务**：图表、检查历史、下次检查时间、失败次数；间隔与条件可编辑。
-- **单实例执行**：多窗口打开时只有一个执行者，可显式接管；切换账号自动暂停。
-
-## 免费与 Pro
-
-**Free**：十种数据库本地使用、查询与结果表格、基础 DevBelt AI 额度，适合个人本地开发。
-
-**Pro**：跨设备加密同步、关系图与结构设计、连接配置导出、MCP 只读查询，以及更高的设备、连接和 AI 额度。
-
-本地使用不需要注册。具体额度以[套餐页](https://devbelt.l2hi.com/plans)为准。
-
-## Redis、Elasticsearch、MongoDB
-
-- **Redis**：单机 / Cluster / Sentinel、SSH 与 TLS、键树折叠、分页浏览、五种常用类型、Stream 消费组和命令行。
-- **Elasticsearch**：HTTP/HTTPS、Basic / API Key、TLS / SSH、集群与索引浏览、mapping / settings / aliases、查询与 REST 控制台。
-- **MongoDB**：`mongodb://` 与 Atlas、集合与索引、`_id` 分页、只读聚合、EJSON / JSONL、Change Streams、批量事务和 GridFS。
-
-AI 与 Agent 对这三种数据库只做只读操作；值和文档内容默认不发送给模型。Agent 模式下，SQL 与 ClickHouse 的只读查询结果行会发送给所选模型提供方；行数/单元格有上限，敏感列默认脱敏。
-
-## 隐私与掌控
-
-- 连接密码、模型 Key、验证码密钥保存在操作系统安全存储。
-- 可选跨设备同步连接、查询和注记，服务端只保存密文。
-- 生产保护、只读模式、写操作记录和危险命令确认。
-- 敏感字段默认打码；MCP 只提供只读查询，生产连接默认拒绝。
-- 使用遥测默认开启、可随时关闭（VS Code 全局遥测或本扩展设置任一关闭即停止）：正常每天一次；操作/前台 checkpoint 最多补发 28 次/天、间隔 10 分钟（关闭窗口的最终快照不受该间隔限制）；服务端按安装每天最多 160 次，只含安装/活跃、版本、环境、引擎、安装渠道、每个窗口的前台活跃秒数、功能与安全事件、错误类别与错误码（含精确版本和只读/生产/SSH/TLS 等复现开关）、耗时和结果集分桶；不含 SQL、库表名、主机、路径、错误原文或 IP。登录后安装 ID 会与账号关联用于统计；完整数据项、保留与关闭方式见 [遥测与隐私](https://github.com/lang2hong/devbelt/blob/main/docs/遥测与隐私.md)。
-- 本地「运行诊断」只读检查环境并给出建议，不上传；诊断包只在手动执行「生成诊断包」、预览脱敏内容并确认后上传，30 天后删除；不会自动发送日志。
-
-## 安装
-
-| 渠道 | 适合 |
-|---|---|
-| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code 及兼容编辑器（Cursor 等） |
-| [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) | VSCodium、Gitpod、Eclipse Theia |
-| [GitHub Releases](https://github.com/lang2hong/devbelt/releases/latest) | 离线 VSIX |
-
-> 已在 VS Code、Cursor、VSCodium、Windsurf 等宿主验证；其他 VS Code 兼容宿主（如 Antigravity）可安装，但未逐版本验证。Devin 等外部 AI 工具通过 MCP 接入，不属于编辑器宿主支持范围。
+**Install**: [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) · [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) · [Download VSIX](https://github.com/lang2hong/devbelt/releases/latest)
 
 ```bash
 code --install-extension lang2hong.devbelt-db-client
 ```
 
-安装后重新加载窗口，新建连接并测试；然后打开查询编辑器，或直接在 DevBelt AI 里提问。
+## Quick start
 
-## 了解更多
+1. Install DevBelt and reload the window.
+2. Run **DevBelt: Try Sample Database** from the Command Palette. It opens a built-in sample database together with a ready-made query file, so you can try DevBelt before configuring a connection.
+3. Place the cursor on a statement and press `Ctrl+Enter`. The result opens in a grid where you can filter, sort and edit.
+4. Connect your own databases with **DevBelt: Add Connection**.
 
-- [产品文档](https://devbelt.l2hi.com/db/docs)
-- [更新日志](CHANGELOG.md)
-- [GitHub Issues](https://github.com/lang2hong/devbelt/issues)
-- [套餐与 Pro](https://devbelt.l2hi.com/plans)
+## Why DevBelt
+
+- **One window, ten databases.** MySQL, MariaDB, OceanBase (4.2+, MySQL mode), ClickHouse, PostgreSQL, SQL Server, SQLite, Redis, Elasticsearch and MongoDB share connections, tabs and security settings.
+- **Built for the editor.** Run the current statement or a selection, cancel long queries, work with several result grids, and use completion and shortcuts that follow VS Code conventions.
+- **AI with boundaries.** DevBelt AI reads schemas and queries data. Reads are bounded, and no data or schema change runs without your approval.
+- **Read-only DBA diagnostics.** Ask in natural language and the Agent checks slow queries, large tables, index suggestions and security posture without changing anything.
+- **Your data stays yours.** Passwords and keys live in the system keychain, sync is readable only by you, and production protection, read-only mode and masked export are built in.
+
+## One window, ten databases
+
+| Type | Databases | What you can do |
+|---|---|---|
+| Relational | MySQL · MariaDB · OceanBase (MySQL mode) · PostgreSQL · SQL Server · SQLite | Queries, result grids, table designer, execution plans, import and export |
+| Analytical (read-only) | ClickHouse | Queries, result grids, execution plans, browsing and export |
+| Cache and search | Redis · Elasticsearch | Browse keys and documents, edit values, use the CLI and the query consoles |
+| Document | MongoDB | Collections and indexes, paging, aggregation, change streams, GridFS |
+
+One account, one set of shortcuts, one activity record.
+
+## Query, schema and insight
+
+![Relationship diagram](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/02-er-diagram.png)
+
+- **Query and results**: connection groups, SSH tunnels, formatting, execution and cancellation, several result grids, filtering, sorting, paging and controlled editing.
+- **Import and export**: CSV, JSON, XML, XLSX and SQL, plus database-to-database transfer and optional masked export.
+- **Schema tools**: table designer, schema comparison, SQL preview and data dictionary. Relationship diagrams are part of Pro.
+- **Insight**: visual execution plans, risk hints, index suggestions, slow-query analysis and warnings for risky statements.
+- **Backup and test data**: scheduled backups, restore and mock data generation.
+
+## DevBelt AI: it reads the data, you make the call
+
+![DevBelt AI with charts](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/05-ai-chat.png)
+
+- **Natural-language queries**: generate, explain, optimize and diagnose SQL with the relevant schema in context.
+- **One AI assistant**: ask a data question and it inspects the schema, runs bounded read-only queries and summarizes real results; ask for SQL and it returns an unexecuted draft you can run.
+- **No automatic commits**: a reversible data change first runs in a transaction that is rolled back (tables with triggers are skipped), and a schema change is only checked. The real execution happens after you approve it in a native dialog.
+- **You control execution**: SQL in replies is never run automatically; writes and DDL still require your confirmation.
+- **Result charts**: bar, line, area, pie, stacked and horizontal bar.
+- **Bring your own model key**: use your own key or the hosted proxy. Keys stay in the system keychain.
+- **MCP (Pro)**: expose read-only queries to Claude, Cursor and other AI clients.
+
+DevBelt AI requires signing in, whether you use the hosted proxy or your own key.
+
+## Redis, Elasticsearch and MongoDB
+
+![Redis key browser](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/03-redis.png)
+
+- **Redis**: standalone, Cluster and Sentinel, SSH and TLS, a key tree, paging, five common data types, Stream consumer groups and a CLI.
+- **Elasticsearch**: HTTP/HTTPS, Basic and API key authentication, TLS/SSH, cluster and index browsing, mappings, settings and aliases, and query and REST consoles.
+- **MongoDB**: `mongodb://` and Atlas, collections and indexes, `_id` paging, read-only aggregation, EJSON/JSONL, Change Streams, batch transactions and GridFS.
+
+DevBelt AI uses read-only operations for all three and does not send values or document contents to the model by default. For SQL and ClickHouse queries, the assistant's read-only tools send query rows to the AI provider you chose; row and cell counts are limited and sensitive columns are masked by default.
+
+## Monitor and alerts
+
+- **Three check types**: table row count, a key metric or new data.
+- **AI proposes, you confirm**: monitoring tasks arrive as cards, and you choose the interval and the alert condition.
+- **Background checks**: each task keeps its chart, check history, next check time and failure count.
+- **One executor**: when several VS Code windows are open, only one of them runs the checks. Switching accounts pauses them.
+
+## Free and Pro
+
+**Free**: all ten databases for local use, queries and result grids, and a basic DevBelt AI allowance. Local database use needs no account; DevBelt AI requires signing in.
+
+**Pro**: encrypted cross-device sync, relationship diagrams, connection profile export, MCP read-only queries, and higher device, connection and AI limits.
+
+See the [plans page](https://devbelt.l2hi.com/en/plans) for exact limits.
+
+## Privacy
+
+- Connection passwords, model keys and authenticator secrets are stored in your operating system's secure storage.
+- Cross-device sync is optional and end-to-end encrypted. The server stores ciphertext only.
+- Production protection, read-only mode, write activity records and masked export are built in.
+- Usage telemetry is on by default and can be turned off at any time. It never includes SQL, schema or table names, hosts, paths, error messages or IP addresses. See [privacy and telemetry](https://devbelt.l2hi.com/en/db/docs/privacy).
+
+## FAQ
+
+**Is DevBelt free?**
+Local use is free and needs no account. Pro adds cross-device sync, relationship diagrams, connection export, MCP and higher limits. DevBelt AI requires signing in.
+
+**Will the AI change my data?**
+Not unless you approve it. Read-only queries run within step, row and time limits. A data change first runs in a transaction that is rolled back, a schema change is only checked, and the real execution happens only after you approve it in a native dialog.
+
+**Do I need to install anything else?**
+No separate runtime is needed: drivers ship with the extension. SSH tunnels use your local `ssh` client, and SQLite on macOS and Linux uses the `sqlite3` command line tool (it is bundled on Windows).
+
+**Which editors can I use it in?**
+VS Code 1.100.0 or later. DevBelt is verified on VS Code, Cursor, VSCodium and Windsurf. Other compatible hosts such as Antigravity can install it but are not verified for every release. Telemetry reports host versions only for registered VS Code distributions and known version fields; unregistered forks such as Gitpod and Eclipse Theia are reported as unavailable instead of being guessed.
+
+**Where are my passwords stored?**
+In your operating system's secure storage. They are never included in telemetry, and the sync server only receives encrypted copies.
+
+**Can I use my own AI model key?**
+Yes. Bring your own key or use the hosted proxy. The key is kept in the system keychain. Signing in is required either way.
+
+**How does the MCP server work?**
+DevBelt includes an MCP server that lets external AI clients such as Cursor and Claude run read-only queries. It is part of Pro, and production connections are available in read-only mode.
+
+## Install and requirements
+
+| Channel | Best for |
+|---|---|
+| [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=lang2hong.devbelt-db-client) | VS Code and compatible editors such as Cursor and Windsurf |
+| [Open VSX](https://open-vsx.org/extension/lang2hong/devbelt-db-client) | VSCodium, Gitpod and Eclipse Theia |
+| [GitHub Releases](https://github.com/lang2hong/devbelt/releases/latest) | Offline VSIX |
+
+- VS Code 1.100.0 or later, on Windows, macOS or Linux.
+- SSH tunnels need a local `ssh` client. SQLite on macOS and Linux needs the `sqlite3` command line tool.
+
+### Keyboard shortcuts
+
+Windows and Linux keys are shown. On macOS, use `Cmd` in place of `Ctrl`.
+
+| Action | Shortcut |
+|---|---|
+| Run the current statement or selection | `Ctrl+Enter` |
+| Run all statements | `Ctrl+Shift+Enter` |
+| Show the execution plan | `Ctrl+Shift+E` |
+| Search database objects | `Ctrl+Alt+F` |
+| Search connections | `Ctrl+Alt+C` |
+| Generate SQL from a selection with AI | `Alt+A` |
+
+## Learn more
+
+- [Documentation](https://devbelt.l2hi.com/en/db/docs)
+- [Changelog](https://github.com/lang2hong/devbelt/blob/main/CHANGELOG.md)
+- [Report an issue](https://github.com/lang2hong/devbelt/issues)
+- [Plans and Pro](https://devbelt.l2hi.com/en/plans)
 
 MIT License · © DevBelt
