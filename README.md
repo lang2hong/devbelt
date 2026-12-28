@@ -1,4 +1,4 @@
-# DevBelt - Database Client for VS Code
+# DevBelt - AI Database Client for VS Code
 
 **Database work, back in one window.**
 
@@ -6,7 +6,7 @@
 
 English | [简体中文](https://github.com/lang2hong/devbelt/blob/main/README.zh-CN.md)
 
-DevBelt is a database client for VS Code and compatible editors. Connect to MySQL, PostgreSQL, SQL Server, SQLite, MariaDB, OceanBase, ClickHouse, Redis, Elasticsearch and MongoDB, then query, design, diagnose and monitor them without leaving the editor you already work in. DevBelt AI generates and explains SQL with your schema in context, and it never changes data or schema without your approval. The interface is available in English and Chinese.
+DevBelt is a multi-database client for VS Code and compatible editors, with first-class MySQL and PostgreSQL support. Use its SQL editor, result grids, schema tools and AI assistance to query, design, diagnose and monitor your databases without leaving the editor. It also connects to SQL Server, SQLite, MariaDB, OceanBase, ClickHouse, Redis, Elasticsearch and MongoDB. DevBelt AI generates and explains SQL with your schema in context, and it never changes data or schema without your approval. The interface is available in English and Chinese.
 
 ![DevBelt SQL workspace](https://raw.githubusercontent.com/lang2hong/devbelt/main/resources/screenshots/01-sql-workbench.png)
 
@@ -58,7 +58,7 @@ One account, one set of shortcuts, one activity record.
 
 - **Natural-language queries**: generate, explain, optimize and diagnose SQL with the relevant schema in context.
 - **One AI assistant**: ask a data question and it inspects the schema, runs bounded read-only queries and summarizes real results; ask for SQL and it returns an unexecuted draft you can run.
-- **No automatic commits**: a reversible data change first runs in a transaction that is rolled back (tables with triggers are skipped), and a schema change is only checked. The real execution happens after you approve it in a native dialog.
+- **No automatic commits**: a reversible data change such as UPDATE or DELETE first runs in a transaction that is rolled back (tables with triggers are skipped); INSERT and REPLACE only get a static check because auto-increment and sequence values are not rolled back, and a schema change is only checked. The real execution happens after you approve it in a native dialog.
 - **You control execution**: SQL in replies is never run automatically; writes and DDL still require your confirmation.
 - **Result charts**: bar, line, area, pie, stacked and horizontal bar.
 - **Bring your own model key**: use your own key or the hosted proxy. Keys stay in the system keychain.
@@ -104,7 +104,7 @@ See the [plans page](https://devbelt.l2hi.com/en/plans) for exact limits.
 Local use is free and needs no account. Pro adds cross-device sync, relationship diagrams, connection export, MCP and higher limits. DevBelt AI requires signing in.
 
 **Will the AI change my data?**
-Not unless you approve it. Read-only queries run within step, row and time limits. A data change first runs in a transaction that is rolled back, a schema change is only checked, and the real execution happens only after you approve it in a native dialog.
+Not unless you approve it. Read-only queries run within step, row and time limits. A reversible data change such as UPDATE or DELETE first runs in a transaction that is rolled back; INSERT and REPLACE only get a static check because auto-increment and sequence values are not rolled back; a schema change is only checked. The real execution happens only after you approve it in a native dialog.
 
 **Do I need to install anything else?**
 No separate runtime is needed: drivers ship with the extension. SSH tunnels use your local `ssh` client, and SQLite on macOS and Linux uses the `sqlite3` command line tool (it is bundled on Windows).
